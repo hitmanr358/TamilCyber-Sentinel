@@ -94,7 +94,7 @@ def detect_language(message):
     tanglish_words = [
         "unga", "ungal", "enna", "pannunga",
         "aagum", "irukku", "illai", "macha",
-        "sollunga", "anupu", "venum", "epdi"
+        "sollunga", "anupu", "venum", "epdi",
         "neenga", "aachu", "panna", "anuppunga"
     ]
 
