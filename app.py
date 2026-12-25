@@ -57,7 +57,6 @@ rules = {
         "neenga winner", "parisu",
         "prize win aachu",
         "claim pannunga",
-        "fee anuppunga"
     ]),
     "Fake Loan Scam": (30, [
         "instant loan approved",
@@ -93,7 +92,7 @@ def detect_language(message):
         "neenga", "aachu", "panna", "anuppunga"
     ]
 
-    words = message.lower().split()
+    words = message.lower().replace("!", "").replace(".", "").replace(",", "").replace("?", "").split()
 
     if any(word in tanglish_words for word in words):
         return "Tanglish"
