@@ -45,7 +45,20 @@ rules = {
         "transfer money", "payment required",
         "panam anupu", "பணம் அனுப்பவும்",
         "உடனே பணம் அனுப்பவும்"
-    ])
+    ]),
+    "Prize Scam": (30, [
+        "you won", "congratulations",
+        "claim your prize", "lucky draw",
+        "lottery winner", "cash prize",
+        "processing fee", "prize money",
+        "பரிசு வென்றுள்ளீர்கள்",
+        "பரிசு கிடைத்துள்ளது",
+        "லாட்டரி", "பரிசு தொகை",
+        "neenga winner", "parisu",
+        "prize win aachu",
+        "claim pannunga",
+        "fee anuppunga"
+    ]),
 }
 
 def detect_language(message):
