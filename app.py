@@ -86,6 +86,25 @@ rules = {
         "loan venumna"
     ]),
 }
+loan_terms = [
+    "வீட்டுக் கடன்",
+    "வீட்டுக்கடன்",
+    "home loan",
+    "home-loan"
+]
+
+loan_promotion_terms = [
+    "முன்தேர்வு செய்யப்பட்டுள்ளீர்கள்",
+    "குறைந்த வட்டி விகிதங்கள்",
+    "குறைந்தபட்ச ஆவணங்கள்",
+    "விரைவான ஒப்புதல்",
+    "சிறப்புப் பண்டிகைக் காலச் சலுகைகள்",
+    "pre-approved",
+    "prequalified",
+    "low interest rates",
+    "minimal documents",
+    "quick approval"
+]
 
 def detect_language(message):
     if any('\u0B80' <= c <= '\u0BFF' for c in message):
@@ -121,6 +140,15 @@ def scan_message(message):
             threats.append(category)
             matched.extend(found)
             score += weight
+
+    lower_message = message.lower()
+
+    if (
+        any(term in lower_message for term in loan_terms)
+        and any(term in lower_message for term in loan_promotion_terms)
+    ):
+        threats.append("Loan Promotion - Needs Verification")
+        matched.append("Loan promotion keywords")
 
     score = min(score, 100)
 
