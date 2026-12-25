@@ -31,7 +31,7 @@ rules = {
         "unknown link", "verify your account"
     ]),
     "Fake Job Scam": (25, [
-        "registration fee", "pay to get job",
+        "pay to get job",
         "job guaranteed", "job offer",
         "registration fee kattunga",
         "பதிவு கட்டணம் செலுத்தவும்"
