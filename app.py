@@ -50,13 +50,13 @@ rules = {
         "you won", "congratulations",
         "claim your prize", "lucky draw",
         "lottery winner", "cash prize",
-        "processing fee", "prize money",
+        "prize money",
         "பரிசு வென்றுள்ளீர்கள்",
         "பரிசு கிடைத்துள்ளது",
         "லாட்டரி", "பரிசு தொகை",
         "neenga winner", "parisu",
         "prize win aachu",
-        "claim pannunga",
+        "claim pannunga"
     ]),
     "Fake Loan Scam": (30, [
         "instant loan approved",
@@ -77,7 +77,13 @@ rules = {
         "udane loan kidaikkum",
         "loan venuma",
         "advance fee anuppunga",
-        "loan approve aachu"
+        "loan approve aachu",
+        "without documents loan",
+        "loan approve pannuvom",
+        "processing fee pay pannunga",
+        "loan ku processing fee",
+        "loan amount transfer pannuvom",
+        "loan venumna"
     ]),
 }
 
