@@ -69,6 +69,7 @@ def detect_language(message):
         "unga", "ungal", "enna", "pannunga",
         "aagum", "irukku", "illai", "macha",
         "sollunga", "anupu", "venum", "epdi"
+        "neenga", "aachu", "panna", "anuppunga"
     ]
 
     words = message.lower().split()
