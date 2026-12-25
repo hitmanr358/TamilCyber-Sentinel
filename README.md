@@ -35,6 +35,12 @@ Testing Results
 - Prize Scam – Passed
 - Tanglish detection – Tested
 
+Loan and Home loan Feature:
+- Tamil Home Loan Promotion Detection
+- Loan Promotion – Needs Verification
+- Genuine loan advertisement and suspicious loan scam classification distinction.
+- Tamil, English loan promotion keyword detection.
+
 Live Demo
 
 https://tamilcyber-sentinel-vcbeeupyimzaapn698mwsk.streamlit.app/
