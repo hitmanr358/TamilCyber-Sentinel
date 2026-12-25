@@ -59,6 +59,22 @@ rules = {
         "claim pannunga",
         "fee anuppunga"
     ]),
+    "Fake Loan Scam": (30, [
+        "instant loan approved",
+        "guaranteed loan",
+        "loan without documents",
+        "pay advance fee",
+        "loan processing fee",
+        "loan approval fee",
+        "instant cash loan",
+        "கடன் உடனே கிடைக்கும்",
+        "முன்பணம் செலுத்துங்கள்",
+        "கடன் பெற கட்டணம்",
+        "udane loan kidaikkum",
+        "loan venuma",
+        "advance fee anuppunga",
+        "loan approve aachu"
+    ]),
 }
 
 def detect_language(message):
