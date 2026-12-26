@@ -537,6 +537,9 @@ elif page == "🔍 Analyse Message":
     st.write(
         "Enter a suspicious message for multilingual risk analysis."
     )
+    st.write(
+    "Enter a suspicious message for multilingual risk analysis."
+    )
 
     with st.form("analysis_form"):
 
