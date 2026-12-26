@@ -652,7 +652,7 @@ elif page == "🔍 Analyse Message":
 
             st.write("**Detected Language:**", language)
 
-                         score_col, level_col = st.columns(2)
+            score_col, level_col = st.columns(2)
 
             with score_col:
                 st.metric(
