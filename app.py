@@ -441,6 +441,16 @@ if page == "🏠 Dashboard":
 
     st.subheader("📊 Security Dashboard")
 
+    status_col, time_col = st.columns(2)
+
+    with status_col:
+        st.success("🟢 SYSTEM STATUS: ACTIVE")
+
+    with time_col:
+        st.info(
+            "🕒 " + datetime.now().strftime("%d-%m-%Y | %I:%M:%S %p")
+        )
+
     st.write(
         "Welcome to TamilCyber Sentinel. "
         "Your multilingual cyber threat detection platform."
