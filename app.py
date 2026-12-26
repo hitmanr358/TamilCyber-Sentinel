@@ -4,6 +4,7 @@ from datetime import datetime
 import re
 import ipaddress
 from urllib.parse import urlparse
+from streamlit_mic_recorder import speech_to_text
 
 # ---------------------------------------
 # PAGE CONFIGURATION
