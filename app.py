@@ -239,6 +239,52 @@ def detect_language(message):
     return "English"
 
 
+def detect_suspicious_urls(message):
+
+    url_pattern = r'(?i)\b(?:https?://|www\.)[^\s<>()]+'
+    urls = re.findall(url_pattern, message)
+
+    suspicious_reasons = []
+
+    shorteners = [
+        "bit.ly", "tinyurl.com", "t.co",
+        "is.gd", "cutt.ly", "shorturl.at"
+    ]
+
+    for url in urls:
+
+        url = url.rstrip(".,!?;:'\"")
+
+        if url.lower().startswith("www."):
+            url = "https://" + url
+
+        parsed = urlparse(url)
+        hostname = parsed.hostname or ""
+
+        if not hostname:
+            continue
+
+        hostname = hostname.lower()
+
+        if "@" in parsed.netloc:
+            suspicious_reasons.append("URL contains @ character")
+
+        if any(hostname == s or hostname.endswith("." + s)
+               for s in shorteners):
+            suspicious_reasons.append("URL shortener detected")
+
+        try:
+            ipaddress.ip_address(hostname)
+            suspicious_reasons.append("IP address used as website")
+        except ValueError:
+            pass
+
+        if any(label.startswith("xn--")
+               for label in hostname.split(".")):
+            suspicious_reasons.append("Punycode domain detected")
+
+    return urls, list(set(suspicious_reasons))
+
 # ---------------------------------------
 # THREAT DETECTION ENGINE
 # ---------------------------------------
