@@ -1,18 +1,109 @@
 
 import streamlit as st
+from datetime import datetime
+
+# ---------------------------------------
+# PAGE CONFIGURATION
+# ---------------------------------------
 
 st.set_page_config(
     page_title="TamilCyber Sentinel",
     page_icon="🛡️",
-    layout="centered"
+    layout="wide",
+    initial_sidebar_state="expanded"
 )
 
-st.title("🛡️ TamilCyber Sentinel")
-st.subheader("AI-Powered Multilingual Cyber Threat Detection")
+# ---------------------------------------
+# CYBER POLICE THEME
+# ---------------------------------------
 
-st.write(
-    "Analyse suspicious messages in Tamil, English and Tanglish."
+st.markdown("""
+<style>
+.stApp {
+    background: #081426;
+    color: #EAF2FF;
+}
+[data-testid="stSidebar"] {
+    background: #101F35;
+    border-right: 1px solid #203B5C;
+}
+.main-title {
+    font-size: 34px;
+    font-weight: 800;
+    color: #38BDF8;
+}
+.subtitle {
+    color: #A9BCD3;
+    font-size: 15px;
+}
+.dashboard-card {
+    background: linear-gradient(135deg, #142B46, #102038);
+    padding: 22px;
+    border-radius: 14px;
+    border: 1px solid #254667;
+    margin-bottom: 12px;
+}
+.card-title {
+    color: #A9BCD3;
+    font-size: 14px;
+}
+.card-value {
+    color: #38BDF8;
+    font-size: 28px;
+    font-weight: bold;
+}
+div.stButton > button {
+    background: #087EBD;
+    color: white;
+    border-radius: 10px;
+    border: none;
+    min-height: 46px;
+    font-weight: bold;
+}
+div.stButton > button:hover {
+    background: #0EA5E9;
+    color: white;
+}
+textarea {
+    border-radius: 10px !important;
+}
+h1, h2, h3 {
+    color: #EAF2FF !important;
+}
+[data-testid="stMetric"] {
+    background: #142B46;
+    padding: 15px;
+    border-radius: 12px;
+    border: 1px solid #254667;
+}
+.footer {
+    text-align: center;
+    color: #8299B5;
+    font-size: 12px;
+    padding: 20px;
+}
+</style>
+""", unsafe_allow_html=True)
+
+# ---------------------------------------
+# HEADER
+# ---------------------------------------
+
+st.markdown(
+    '<div class="main-title">🛡️ TamilCyber Sentinel</div>',
+    unsafe_allow_html=True
 )
+
+st.markdown(
+    '<div class="subtitle">AI-Powered Multilingual Cyber Threat Detection | தமிழ் • English • Tanglish</div>',
+    unsafe_allow_html=True
+)
+
+st.divider()
+
+# ---------------------------------------
+# EXISTING DETECTION RULES
+# ---------------------------------------
 
 rules = {
     "OTP Fraud": (35, [
@@ -20,32 +111,38 @@ rules = {
         "otp sollunga", "otp அனுப்பவும்",
         "ஓடிபி அனுப்பவும்", "verification code"
     ]),
+
     "Banking / UPI Fraud": (30, [
         "bank account blocked", "bank account block",
         "account block aagum", "upi pin",
         "bank details", "atm pin",
         "வங்கி கணக்கு முடக்கப்படும்"
     ]),
+
     "Phishing": (30, [
         "click this link", "click here",
         "unknown link", "verify your account"
     ]),
+
     "Fake Job Scam": (25, [
         "pay to get job",
         "job guaranteed", "job offer",
         "registration fee kattunga",
         "பதிவு கட்டணம் செலுத்தவும்"
     ]),
+
     "Impersonation": (25, [
         "bank manager", "police officer",
         "customer care", "calling from bank"
     ]),
+
     "Payment Scam": (20, [
         "send money", "pay immediately",
         "transfer money", "payment required",
         "panam anupu", "பணம் அனுப்பவும்",
         "உடனே பணம் அனுப்பவும்"
     ]),
+
     "Prize Scam": (30, [
         "you won", "congratulations",
         "claim your prize", "lucky draw",
@@ -58,6 +155,7 @@ rules = {
         "prize win aachu",
         "claim pannunga"
     ]),
+
     "Fake Loan Scam": (30, [
         "instant loan approved",
         "guaranteed loan",
@@ -84,8 +182,9 @@ rules = {
         "loan ku processing fee",
         "loan amount transfer pannuvom",
         "loan venumna"
-    ]),
+    ])
 }
+
 loan_terms = [
     "வீட்டுக் கடன்",
     "வீட்டுக்கடன்",
@@ -106,7 +205,12 @@ loan_promotion_terms = [
     "quick approval"
 ]
 
+# ---------------------------------------
+# LANGUAGE DETECTION
+# ---------------------------------------
+
 def detect_language(message):
+
     if any('\u0B80' <= c <= '\u0BFF' for c in message):
         return "Tamil"
 
@@ -117,20 +221,35 @@ def detect_language(message):
         "neenga", "aachu", "panna", "anuppunga"
     ]
 
-    words = message.lower().replace("!", "").replace(".", "").replace(",", "").replace("?", "").split()
+    words = (
+        message.lower()
+        .replace("!", "")
+        .replace(".", "")
+        .replace(",", "")
+        .replace("?", "")
+        .split()
+    )
 
     if any(word in tanglish_words for word in words):
         return "Tanglish"
 
     return "English"
 
+
+# ---------------------------------------
+# THREAT DETECTION ENGINE
+# ---------------------------------------
+
 def scan_message(message):
+
     threats = []
     matched = []
     score = 0
 
     for category, details in rules.items():
+
         weight, keywords = details
+
         found = [
             word for word in keywords
             if word in message.lower()
@@ -163,44 +282,325 @@ def scan_message(message):
 
     return threats, matched, score, level
 
-st.divider()
 
-message = st.text_area(
-    "Enter a suspicious message:",
-    placeholder="Example: Unga bank account block aagum. OTP anupu."
-)
+# ---------------------------------------
+# RISK EXPLANATIONS
+# ---------------------------------------
 
-if st.button("🔍 Analyse Message", use_container_width=True):
+risk_details = {
+    "LOW": {
+        "name": "SAFE / LOW RISK",
+        "tamil": "குறைந்த ஆபத்து. சந்தேகத்திற்குரிய முக்கிய வார்த்தைகள் கண்டறியப்படவில்லை.",
+        "english": "No major suspicious keywords detected.",
+        "advice": "Continue to stay alert. Never share OTP or PIN."
+    },
+    "MEDIUM": {
+        "name": "SUSPICIOUS / MEDIUM RISK",
+        "tamil": "சந்தேகத்திற்குரிய செய்தியாக இருக்கலாம். கவனமாக சரிபார்க்கவும்.",
+        "english": "Suspicious patterns detected. Verify the sender.",
+        "advice": "Do not click unknown links or share personal details."
+    },
+    "HIGH": {
+        "name": "DANGEROUS / HIGH RISK",
+        "tamil": "அதிக ஆபத்துள்ள செய்தி. பணம் அல்லது தனிப்பட்ட தகவல்களை பகிர வேண்டாம்.",
+        "english": "Multiple dangerous scam indicators detected.",
+        "advice": "Do not respond. Verify independently with the official organization."
+    },
+    "CRITICAL": {
+        "name": "DANGEROUS / CRITICAL RISK",
+        "tamil": "மிகவும் ஆபத்தான செய்தி. உடனடியாக எச்சரிக்கையாக இருங்கள்.",
+        "english": "Critical scam indicators detected.",
+        "advice": "Do not click links, transfer money or share OTP, PIN or passwords."
+    }
+}
 
-    if not message.strip():
-        st.warning("Please enter a message first.")
+# ---------------------------------------
+# SESSION STATISTICS
+# ---------------------------------------
 
-    else:
-        language = detect_language(message)
-        threats, matched, score, level = scan_message(message)
+if "scan_count" not in st.session_state:
+    st.session_state.scan_count = 0
 
-        st.subheader("Analysis Report")
+if "history" not in st.session_state:
+    st.session_state.history = []
 
-        st.write("**Detected Language:**", language)
-        st.write("**Threat Categories:**", threats or ["None detected"])
-        st.write("**Matched Keywords:**", matched or ["None"])
-        st.metric("Risk Score", f"{score}/100")
+# ---------------------------------------
+# SIDEBAR NAVIGATION
+# ---------------------------------------
 
-        if level == "CRITICAL":
-            st.error("CRITICAL RISK")
-        elif level == "HIGH":
-            st.error("HIGH RISK")
-        elif level == "MEDIUM":
-            st.warning("MEDIUM RISK")
-        else:
-            st.success("LOW RISK")
+with st.sidebar:
 
-        st.info(
-            "Safety Advice: Never share OTP, PIN or passwords. "
-            "Avoid suspicious links and verify the sender."
+    st.markdown("## 🛡️ CYBER COMMAND")
+
+    st.caption("TamilCyber Sentinel")
+
+    st.divider()
+
+    page = st.radio(
+        "NAVIGATION",
+        [
+            "🏠 Dashboard",
+            "🔍 Analyse Message",
+            "ℹ️ About Project"
+        ]
+    )
+
+    st.divider()
+
+    st.markdown("### 🌐 Supported Languages")
+
+    st.write("🇮🇳 Tamil")
+    st.write("🔤 English")
+    st.write("💬 Tanglish")
+
+    st.divider()
+
+    st.caption("Hackathon Prototype | 2026")
+
+
+# ---------------------------------------
+# DASHBOARD
+# ---------------------------------------
+
+if page == "🏠 Dashboard":
+
+    st.subheader("📊 Security Dashboard")
+
+    st.write(
+        "Welcome to TamilCyber Sentinel. "
+        "Your multilingual cyber threat detection platform."
+    )
+
+    col1, col2, col3 = st.columns(3)
+
+    with col1:
+        st.metric(
+            "Scans Completed",
+            st.session_state.scan_count
         )
 
-st.caption(
-    "TamilCyber Sentinel | Hackathon Prototype | "
-    "Rule-based detection; results may contain false positives."
+    with col2:
+        st.metric(
+            "Threat Categories",
+            len(rules)
+        )
+
+    with col3:
+        st.metric(
+            "Supported Languages",
+            3
+        )
+
+    st.divider()
+
+    st.subheader("🚨 Detection Capabilities")
+
+    categories = list(rules.keys())
+
+    cols = st.columns(3)
+
+    for i, category in enumerate(categories):
+
+        with cols[i % 3]:
+
+            st.markdown(
+                f"""
+                <div class="dashboard-card">
+                    <div class="card-title">THREAT DETECTION</div>
+                    <div style="font-size:17px;font-weight:bold;color:#38BDF8">
+                        {category}
+                    </div>
+                </div>
+                """,
+                unsafe_allow_html=True
+            )
+
+    st.info(
+        "Open 'Analyse Message' from the sidebar "
+        "to check a suspicious message."
+    )
+
+    st.subheader("🛡️ Cyber Safety Guidelines")
+
+    st.write("• Never share OTP, PIN or passwords.")
+    st.write("• Avoid unknown links.")
+    st.write("• Verify bank messages using official channels.")
+    st.write("• Never pay advance fees for suspicious job offers.")
+    st.write("• Report suspected cyber fraud promptly.")
+
+
+# ---------------------------------------
+# MESSAGE ANALYSIS
+# ---------------------------------------
+
+elif page == "🔍 Analyse Message":
+
+    st.subheader("🔍 Cyber Threat Analysis")
+
+    st.write(
+        "Enter a suspicious message for multilingual risk analysis."
+    )
+
+    with st.form("analysis_form"):
+
+        message = st.text_area(
+            "Enter suspicious message:",
+            placeholder=(
+                "Example: Unga bank account block aagum. "
+                "OTP anupu."
+            ),
+            height=150
+        )
+
+        analyse = st.form_submit_button(
+            "🔍 Analyse Message",
+            use_container_width=True
+        )
+
+    if analyse:
+
+        if not message.strip():
+
+            st.warning("Please enter a message first.")
+
+        else:
+
+            language = detect_language(message)
+
+            threats, matched, score, level = scan_message(message)
+
+            st.session_state.scan_count += 1
+
+            details = risk_details[level]
+
+            st.session_state.history.append({
+                "time": datetime.now().strftime("%H:%M:%S"),
+                "risk": level,
+                "score": score
+            })
+
+            st.divider()
+
+            st.subheader("📋 Analysis Report")
+
+            st.write("**Detected Language:**", language)
+
+            st.metric(
+                "Risk Score",
+                f"{score}/100"
+            )
+
+            if level == "LOW":
+
+                st.success("🟢 " + details["name"])
+
+            elif level == "MEDIUM":
+
+                st.warning("🟡 " + details["name"])
+
+            else:
+
+                st.error("🔴 " + details["name"])
+
+            st.progress(score / 100)
+
+            st.subheader("🌐 Risk Explanation")
+
+            st.write("**தமிழ்:**", details["tamil"])
+
+            st.write("**English:**", details["english"])
+
+            st.divider()
+
+            st.subheader("🚨 Threat Categories")
+
+            if threats:
+
+                for threat in threats:
+                    st.write("⚠️", threat)
+
+            else:
+
+                st.success("No known threat category detected.")
+
+            st.subheader("🔎 Matched Keywords")
+
+            if matched:
+
+                st.write(", ".join(matched))
+
+            else:
+
+                st.write("No known suspicious keywords matched.")
+
+            st.divider()
+
+            st.subheader("🛡️ Safety Recommendations")
+
+            st.info(details["advice"])
+
+            st.caption(
+                "Important: This is a rule-based prototype. "
+                "It cannot guarantee that a message is safe. "
+                "Unusual or new scams may not be detected."
+            )
+
+
+# ---------------------------------------
+# ABOUT PROJECT
+# ---------------------------------------
+
+elif page == "ℹ️ About Project":
+
+    st.subheader("🛡️ About TamilCyber Sentinel")
+
+    st.write(
+        """
+        TamilCyber Sentinel is a multilingual cyber threat
+        detection prototype designed to identify suspicious
+        messages written in Tamil, English and Tanglish.
+        """
+    )
+
+    st.markdown("### 🎯 Main Objectives")
+
+    st.write("• Identify common cyber scams.")
+    st.write("• Detect suspicious multilingual messages.")
+    st.write("• Provide understandable risk explanations.")
+    st.write("• Improve cyber safety awareness.")
+
+    st.markdown("### ⚙️ Technologies")
+
+    st.write("• Python")
+    st.write("• Streamlit")
+    st.write("• Rule-based keyword detection")
+
+    st.markdown("### 🔐 Supported Threats")
+
+    for category in rules:
+        st.write("•", category)
+
+    st.markdown("### ⚠️ Disclaimer")
+
+    st.write(
+        "TamilCyber Sentinel is a hackathon prototype "
+        "and not an official police or government service. "
+        "Detection results may contain false positives "
+        "and false negatives."
+    )
+
+
+# ---------------------------------------
+# FOOTER
+# ---------------------------------------
+
+st.markdown(
+    """
+    <div class="footer">
+        🛡️ TamilCyber Sentinel |
+        Multilingual Cyber Threat Detection |
+        Hackathon Prototype
+    </div>
+    """,
+    unsafe_allow_html=True
 )
