@@ -540,6 +540,23 @@ elif page == "🔍 Analyse Message":
     st.write(
     "Enter a suspicious message for multilingual risk analysis."
     )
+    voice_language = st.selectbox(
+        "🎤 Voice Input Language",
+        ["Tamil", "English"]
+    )
+
+    voice_code = "ta-IN" if voice_language == "Tamil" else "en-IN"
+
+    voice_text = speech_to_text(
+        language=voice_code,
+        start_prompt="🎤 Start Voice Input",
+        stop_prompt="⏹️ Stop Recording",
+        just_once=True,
+        key="voice_input"
+    )
+
+    if voice_text:
+        st.session_state["message_input"] = voice_text
 
     with st.form("analysis_form"):
 
