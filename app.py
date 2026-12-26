@@ -26,7 +26,12 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-[data-testid="stToolbar"] a[href*="github"] {
+[data-testid="stToolbar"] {
+    visibility: visible !important;
+}
+
+[data-testid="stToolbar"] a[href*="github.com"],
+[data-testid="stToolbar"] a[aria-label*="GitHub"] {
     display: none !important;
 }
 </style>
