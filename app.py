@@ -26,12 +26,11 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-#GithubIcon {
+[data-testid="stToolbar"] {
     display: none !important;
 }
 </style>
 """, unsafe_allow_html=True)
-
 
 # ---------------------------------------
 # CYBER POLICE THEME
