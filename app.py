@@ -428,6 +428,23 @@ if page == "🏠 Dashboard":
 
     st.subheader("📊 Security Dashboard")
 
+    st.markdown("""
+    <div style="
+        background: linear-gradient(135deg, #174A42, #182A30);
+        padding: 20px;
+        border-radius: 14px;
+        border-left: 5px solid #D6B779;
+        margin-bottom: 20px;
+    ">
+        <h3 style="color:#D6B779; margin:0;">
+            🛡️ TAMILCYBER SENTINEL
+        </h3>
+        <p style="color:#F1F5F3; margin-top:8px;">
+            Advanced Multilingual Cyber Threat Monitoring
+        </p>
+    </div>
+    """, unsafe_allow_html=True)
+
     status_col, time_col = st.columns(2)
 
     with status_col:
