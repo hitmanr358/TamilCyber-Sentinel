@@ -26,6 +26,7 @@ def init_supabase():
 
 supabase = init_supabase()
 st.write("Raw URL:", st.secrets["SUPABASE_URL"])
+st.write("API URL:", supabase.postgrest.base_url)
 
 # ---------------------------------------
 # CYBER POLICE THEME
