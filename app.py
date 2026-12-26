@@ -686,6 +686,22 @@ elif page == "ℹ️ About Project":
         "Detection results may contain false positives "
         "and false negatives."
     )
+    st.divider()
+
+    st.markdown("### 🔄 How It Works")
+
+    st.write("1. User enters a suspicious message.")
+    st.write("2. System identifies the language.")
+    st.write("3. Threat detection engine checks suspicious keywords.")
+    st.write("4. Risk score and risk level are calculated.")
+    st.write("5. Safety recommendations are displayed.")
+
+    st.markdown("### 🚀 Future Enhancements")
+
+    st.write("• AI and Machine Learning integration.")
+    st.write("• Real-time cyber threat intelligence.")
+    st.write("• Advanced phishing URL detection.")
+    st.write("• Persistent scan history.")
 
 
 # ---------------------------------------
