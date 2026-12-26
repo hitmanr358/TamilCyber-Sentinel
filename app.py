@@ -409,6 +409,9 @@ def go_to_analysis():
 def go_to_about():
     st.session_state["navigation"] = "ℹ️ About Project"
 
+def go_to_dashboard():
+    st.session_state["navigation"] = "🏠 Dashboard"
+
 with st.sidebar:
 
     st.markdown("## 🛡️ CYBER COMMAND")
