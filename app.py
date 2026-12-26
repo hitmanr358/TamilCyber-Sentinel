@@ -453,6 +453,22 @@ if page == "🏠 Dashboard":
         )
 
     st.divider()
+    st.subheader("📊 Risk Distribution")
+
+    risk_counts = {
+        "LOW": 0,
+        "MEDIUM": 0,
+        "HIGH": 0,
+        "CRITICAL": 0
+    }
+
+    for scan in st.session_state.history:
+        risk = scan["risk"]
+
+        if risk in risk_counts:
+            risk_counts[risk] += 1
+
+    st.bar_chart(risk_counts)
 
     st.subheader("🚨 Detection Capabilities")
 
