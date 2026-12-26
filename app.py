@@ -354,7 +354,7 @@ def scan_message(message):
 
 def save_scan_history(language, score, level, threats):
     try:
-            supabase.schema("public").table("scan_history").insert({
+supabase.schema("public").table("scan_history").insert({
             "language": language,
             "risk_score": score,
             "risk_level": level,
