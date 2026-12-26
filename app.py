@@ -580,9 +580,10 @@ if page == "🏠 Dashboard":
 
 elif page == "🔍 Analyse Message":
 
-    if st.button("⬅️ Back to Dashboard"):
-        st.session_state["navigation"] = "🏠 Dashboard"
-        st.rerun()
+    st.button(
+    "⬅️ Back to Dashboard",
+    on_click=go_to_dashboard
+)
 
     st.subheader("🔍 Cyber Threat Analysis")
 
@@ -759,9 +760,10 @@ Note: This is a rule-based prototype.
 
 elif page == "ℹ️ About Project":
 
-    if st.button("⬅️ Back to Dashboard"):
-        st.session_state["navigation"] = "🏠 Dashboard"
-        st.rerun()
+    st.button(
+    "⬅️ Back to Dashboard",
+    on_click=go_to_dashboard
+)
 
     st.subheader("🛡️ About TamilCyber Sentinel")
 
