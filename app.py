@@ -318,6 +318,17 @@ def scan_message(message):
         threats.append("Loan Promotion - Needs Verification")
         matched.append("Loan promotion keywords")
 
+    # Suspicious URL detection
+    urls, url_reasons = detect_suspicious_urls(message)
+
+    if urls:
+        matched.append("URL detected: " + ", ".join(urls))
+
+    if url_reasons:
+        threats.append("Suspicious URL")
+        matched.extend(url_reasons)
+        score += 30
+
     score = min(score, 100)
 
     if score >= 75:
@@ -330,7 +341,6 @@ def scan_message(message):
         level = "LOW"
 
     return threats, matched, score, level
-
 
 # ---------------------------------------
 # RISK EXPLANATIONS
