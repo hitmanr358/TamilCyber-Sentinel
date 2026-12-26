@@ -402,6 +402,12 @@ if "history" not in st.session_state:
 # ---------------------------------------
 # SIDEBAR NAVIGATION
 # ---------------------------------------
+def go_to_analysis():
+    st.session_state["navigation"] = "🔍 Analyse Message"
+
+
+def go_to_about():
+    st.session_state["navigation"] = "ℹ️ About Project"
 
 with st.sidebar:
 
