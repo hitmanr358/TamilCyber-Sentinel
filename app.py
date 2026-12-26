@@ -10,6 +10,13 @@ from supabase import create_client
 # PAGE CONFIGURATION
 # ---------------------------------------
 
+st.set_page_config(
+    page_title="TamilCyber Sentinel",
+    page_icon="🛡️",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
 @st.cache_resource
 def init_supabase():
     return create_client(
@@ -18,13 +25,6 @@ def init_supabase():
     )
 
 supabase = init_supabase()
-
-st.set_page_config(
-    page_title="TamilCyber Sentinel",
-    page_icon="🛡️",
-    layout="wide",
-    initial_sidebar_state="expanded"
-)
 
 # ---------------------------------------
 # CYBER POLICE THEME
