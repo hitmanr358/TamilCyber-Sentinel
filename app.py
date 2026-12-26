@@ -17,47 +17,7 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-# ---------------------------------------
-# PURPLE & BLACK THEME
-# ---------------------------------------
 
-st.markdown("""
-<style>
-.stApp {
-    background-color: #0D0B14;
-    color: #F5F3FF;
-}
-
-[data-testid="stSidebar"] {
-    background-color: #171224;
-}
-
-h1, h2, h3 {
-    color: #C084FC;
-}
-
-.stButton > button {
-    background-color: #9B5CFF;
-    color: white;
-    border: none;
-    border-radius: 10px;
-}
-
-.stButton > button:hover {
-    background-color: #7C3AED;
-    color: white;
-    border: 1px solid #C084FC;
-}
-</style>
-""", unsafe_allow_html=True)
-
-st.markdown("""
-<style>
-[data-testid="stToolbar"] {
-    display: none !important;
-}
-</style>
-""", unsafe_allow_html=True)
 # ---------------------------------------
 # CYBER POLICE THEME
 # ---------------------------------------
