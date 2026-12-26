@@ -652,10 +652,19 @@ elif page == "🔍 Analyse Message":
 
             st.write("**Detected Language:**", language)
 
-            st.metric(
-                "Risk Score",
-                f"{score}/100"
-            )
+            score_col, level_col = st.columns(2)
+
+with score_col:
+    st.metric(
+        "🛡️ Risk Score",
+        f"{score}/100"
+    )
+
+with level_col:
+    st.metric(
+        "⚠️ Threat Level",
+        details["name"]
+    )
 
             if level == "LOW":
 
@@ -669,7 +678,10 @@ elif page == "🔍 Analyse Message":
 
                 st.error("🔴 " + details["name"])
 
-            st.progress(score / 100)
+            st.progress(
+    score / 100,
+    text=f"Threat Risk Level: {score}%"
+)
 
             st.subheader("🌐 Risk Explanation")
 
