@@ -549,7 +549,8 @@ elif page == "🔍 Analyse Message":
                 "Example: Unga bank account block aagum. "
                 "OTP anupu."
             ),
-            height=150
+            height=150,
+            key="message_input"
         )
 
         analyse = st.form_submit_button(
