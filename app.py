@@ -541,7 +541,7 @@ elif page == "🔍 Analyse Message":
 
             threats, matched, score, level = scan_message(message)
 
-            save_scan_history(language, score, level, threats)
+            
 
             st.session_state.scan_count += 1
 
