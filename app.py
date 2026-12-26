@@ -412,13 +412,14 @@ with st.sidebar:
     st.divider()
 
     page = st.radio(
-        "NAVIGATION",
-        [
-            "🏠 Dashboard",
-            "🔍 Analyse Message",
-            "ℹ️ About Project"
-        ]
-    )
+    "NAVIGATION",
+    [
+        "🏠 Dashboard",
+        "🔍 Analyse Message",
+        "ℹ️ About Project"
+    ],
+    key="navigation"
+)
 
     st.divider()
 
@@ -455,6 +456,18 @@ if page == "🏠 Dashboard":
         "Welcome to TamilCyber Sentinel. "
         "Your multilingual cyber threat detection platform."
     )
+
+    nav1, nav2 = st.columns(2)
+
+    with nav1:
+        if st.button("🔍 Analyse Message", use_container_width=True):
+            st.session_state["selected_page"] = "🔍 Analyse Message"
+            st.rerun()
+
+    with nav2:
+        if st.button("ℹ️ About Project", use_container_width=True):
+            st.session_state["selected_page"] = "ℹ️ About Project"
+            st.rerun()
 
     col1, col2, col3 = st.columns(3)
 
