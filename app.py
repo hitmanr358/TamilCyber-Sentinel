@@ -4,7 +4,6 @@ from datetime import datetime
 import re
 import ipaddress
 from urllib.parse import urlparse
-from supabase import create_client
 
 # ---------------------------------------
 # PAGE CONFIGURATION
