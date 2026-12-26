@@ -354,18 +354,6 @@ def scan_message(message):
 
     return threats, matched, score, level
 
-def save_scan_history(language, score, level, threats):
-    try:
-        supabase.schema("public").table("scan_history").insert({
-            "language": language,
-            "risk_score": score,
-            "risk_level": level,
-            "threats": threats
-        }).execute()
-        return True
-    except Exception as e:
-        st.error(f"History save failed: {e}")
-        return False
 
 # ---------------------------------------
 # RISK EXPLANATIONS
