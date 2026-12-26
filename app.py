@@ -17,78 +17,96 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
-
 # ---------------------------------------
-# CYBER POLICE THEME
+# PURPLE & BLACK THEME
 # ---------------------------------------
 
 st.markdown("""
 <style>
+
 .stApp {
-    background: #081426;
-    color: #EAF2FF;
+    background: #0D0B14 !important;
+    color: #F5F3FF !important;
 }
+
+[data-testid="stAppViewContainer"] {
+    background: #0D0B14 !important;
+}
+
 [data-testid="stSidebar"] {
-    background: #101F35;
-    border-right: 1px solid #203B5C;
+    background: #171224 !important;
+    border-right: 1px solid #49316B;
 }
+
 .main-title {
     font-size: 34px;
     font-weight: 800;
-    color: #38BDF8;
+    color: #C084FC !important;
 }
+
 .subtitle {
-    color: #A9BCD3;
+    color: #C4B5FD !important;
     font-size: 15px;
 }
+
 .dashboard-card {
-    background: linear-gradient(135deg, #142B46, #102038);
+    background: linear-gradient(135deg, #25183B, #171224);
     padding: 22px;
     border-radius: 14px;
-    border: 1px solid #254667;
+    border: 1px solid #6841A5;
     margin-bottom: 12px;
 }
+
 .card-title {
-    color: #A9BCD3;
+    color: #D8B4FE !important;
     font-size: 14px;
 }
+
 .card-value {
-    color: #38BDF8;
+    color: #C084FC !important;
     font-size: 28px;
     font-weight: bold;
 }
+
 div.stButton > button {
-    background: #087EBD;
-    color: white;
+    background: #8B5CF6 !important;
+    color: white !important;
     border-radius: 10px;
-    border: none;
+    border: 1px solid #A78BFA !important;
     min-height: 46px;
     font-weight: bold;
 }
+
 div.stButton > button:hover {
-    background: #0EA5E9;
-    color: white;
+    background: #6D28D9 !important;
+    color: white !important;
 }
+
 textarea {
     border-radius: 10px !important;
 }
+
 h1, h2, h3 {
-    color: #EAF2FF !important;
+    color: #C084FC !important;
 }
+
 [data-testid="stMetric"] {
-    background: #142B46;
+    background: #211633 !important;
     padding: 15px;
     border-radius: 12px;
-    border: 1px solid #254667;
+    border: 1px solid #6841A5;
 }
+
 .footer {
     text-align: center;
-    color: #8299B5;
+    color: #C4B5FD;
     font-size: 12px;
     padding: 20px;
 }
+
 </style>
 """, unsafe_allow_html=True)
+
 
 # ---------------------------------------
 # HEADER
