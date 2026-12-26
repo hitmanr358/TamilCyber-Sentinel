@@ -25,6 +25,7 @@ def init_supabase():
     )
 
 supabase = init_supabase()
+st.write("Raw URL:", st.secrets["SUPABASE_URL"])
 
 # ---------------------------------------
 # CYBER POLICE THEME
