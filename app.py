@@ -469,6 +469,25 @@ if page == "🏠 Dashboard":
             risk_counts[risk] += 1
 
     st.bar_chart(risk_counts)
+    st.divider()
+
+    st.subheader("🕒 Recent Scan History")
+
+    if st.session_state.history:
+
+        recent_scans = st.session_state.history[-5:]
+
+        for scan in reversed(recent_scans):
+
+            st.write(
+                f"🕒 {scan['time']} | "
+                f"Risk: {scan['risk']} | "
+                f"Score: {scan['score']}/100"
+            )
+
+    else:
+
+        st.info("No scans available yet.")
 
     st.subheader("🚨 Detection Capabilities")
 
