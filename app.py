@@ -608,6 +608,41 @@ elif page == "🔍 Analyse Message":
                 "Unusual or new scams may not be detected."
             )
 
+            report = f"""
+TAMILCYBER SENTINEL
+CYBER THREAT ANALYSIS REPORT
+----------------------------
+
+Detected Language: {language}
+Risk Score: {score}/100
+Risk Level: {level}
+
+Threat Categories:
+{', '.join(threats) if threats else 'None'}
+
+Matched Keywords:
+{', '.join(matched) if matched else 'None'}
+
+Tamil Explanation:
+{details['tamil']}
+
+English Explanation:
+{details['english']}
+
+Safety Recommendations:
+{details['advice']}
+
+Note: This is a rule-based prototype.
+"""
+
+            st.download_button(
+                label="📥 Download Analysis Report",
+                data=report,
+                file_name="TamilCyber_Sentinel_Report.txt",
+                mime="text/plain",
+                use_container_width=True
+            )
+
 
 # ---------------------------------------
 # ABOUT PROJECT
