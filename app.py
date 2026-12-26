@@ -17,6 +17,21 @@ st.set_page_config(
     initial_sidebar_state="expanded"
 )
 
+st.set_page_config(
+    page_title="TamilCyber Sentinel",
+    page_icon="🛡️",
+    layout="wide",
+    initial_sidebar_state="expanded"
+)
+
+st.markdown("""
+<style>
+#GithubIcon {
+    display: none !important;
+}
+</style>
+""", unsafe_allow_html=True)
+
 
 # ---------------------------------------
 # CYBER POLICE THEME
