@@ -666,19 +666,19 @@ with level_col:
         details["name"]
     )
 
-            if level == "LOW":
+    if level == "LOW":
 
                 st.success("🟢 " + details["name"])
 
-            elif level == "MEDIUM":
+    elif level == "MEDIUM":
 
                 st.warning("🟡 " + details["name"])
 
-            else:
+    else:
 
                 st.error("🔴 " + details["name"])
 
-            st.progress(
+        st.progress(
     score / 100,
     text=f"Threat Risk Level: {score}%"
 )
