@@ -25,7 +25,6 @@ def init_supabase():
     )
 
 supabase = init_supabase()
-st.write("Supabase URL:", supabase.postgrest.base_url)
 
 # ---------------------------------------
 # CYBER POLICE THEME
