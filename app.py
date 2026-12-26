@@ -26,7 +26,7 @@ st.set_page_config(
 
 st.markdown("""
 <style>
-a[href*="github.com"] {
+[data-testid="stToolbar"] a[href*="github"] {
     display: none !important;
 }
 </style>
