@@ -5,6 +5,8 @@ import re
 import ipaddress
 from urllib.parse import urlparse
 from streamlit_mic_recorder import speech_to_text
+from PIL import Image
+import pytesseract
 
 # ---------------------------------------
 # PAGE CONFIGURATION
@@ -405,7 +407,8 @@ with st.sidebar:
         "ℹ️ About Project",
         "💡 Scam Awareness Tips",
         "📚 Scam Examples Library",
-        "🚨 Emergency Help"
+        "🚨 Emergency Help",
+        "🖼️ Screenshot Scam Analyzer"
     ],
     key="navigation"
 )
