@@ -26,6 +26,39 @@ st.set_page_config(
 st.markdown("""
 <style>
 
+/* MOBILE RESPONSIVE IMPROVEMENTS */
+
+@media (max-width: 768px) {
+
+    .block-container {
+        padding: 1rem 0.8rem !important;
+    }
+
+    h1 {
+        font-size: 1.7rem !important;
+    }
+
+    h2 {
+        font-size: 1.4rem !important;
+    }
+
+    h3 {
+        font-size: 1.15rem !important;
+    }
+
+    [data-testid="stMetricValue"] {
+        font-size: 1.5rem !important;
+    }
+
+    [data-testid="stButton"] button {
+        width: 100%;
+    }
+
+    [data-testid="stTextArea"] textarea {
+        font-size: 16px !important;
+    }
+}
+
 .stApp,
 [data-testid="stAppViewContainer"] {
     background: #101820 !important;
