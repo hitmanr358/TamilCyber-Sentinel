@@ -403,7 +403,8 @@ with st.sidebar:
         "🏠 Dashboard",
         "🔍 Analyse Message",
         "ℹ️ About Project",
-        "💡 Scam Awareness Tips"
+        "💡 Scam Awareness Tips",
+        "📚 Scam Examples Library"
     ],
     key="navigation"
 )
@@ -852,6 +853,52 @@ elif page == "💡 Scam Awareness Tips":
     st.markdown("### 🎁 Lottery Scam Safety")
     st.write("• Ignore unexpected lottery prize messages.")
     st.write("• Never pay fees to claim a fake prize.")
+
+
+elif page == "📚 Scam Examples Library":
+
+    st.button(
+        "⬅️ Back to Dashboard",
+        on_click=go_to_dashboard
+    )
+
+    st.subheader("📚 Cyber Scam Examples Library")
+
+    st.info("Learn to identify common scam messages.")
+
+    st.markdown("### 🏦 1. Bank OTP Scam")
+
+    st.code(
+        "Your bank account will be blocked today! "
+        "Share your OTP immediately to reactivate it."
+    )
+
+    st.markdown("### 💸 2. UPI Payment Scam")
+
+    st.code(
+        "You received a UPI payment request. "
+        "Enter your UPI PIN to receive money."
+    )
+
+    st.markdown("### 💼 3. Job Scam")
+
+    st.code(
+        "Congratulations! You got a work-from-home job. "
+        "Pay ₹999 registration fee to start earning ₹5000 daily."
+    )
+
+    st.markdown("### 🎁 4. Lottery Scam")
+
+    st.code(
+        "Congratulations! You won ₹25,00,000 lottery. "
+        "Pay processing charges to claim your prize."
+    )
+
+    st.warning(
+        "⚠️ These are fictional examples for cybersecurity awareness. "
+        "Never share OTP, PIN or banking details."
+    )
+
 
 # ---------------------------------------
 # FOOTER
