@@ -980,14 +980,39 @@ elif page == "🖼️ Screenshot Scam Analyzer":
                 lang="eng+tam"
             )
 
-            st.subheader("📝 Extracted Message")
+            if extracted_text.strip():
 
-            st.text_area(
-                "Detected Text",
-                value=extracted_text,
-                height=200
-            )
+                threats, matched, score, level = scan_message(
+                    extracted_text
+                )
 
+                st.subheader("🛡️ Screenshot Threat Analysis")
+
+                score_col, level_col = st.columns(2)
+
+                with score_col:
+                    st.metric("🛡️ Risk Score", f"{score}/100")
+
+                with level_col:
+                    st.metric("⚠️ Threat Level", level)
+
+                st.write("Detected Threats:", threats)
+                st.write("Matched Keywords:", matched)
+
+                st.subheader("📝 Extracted Message")
+
+                st.text_area(
+                    "Detected Text",
+                    value=extracted_text,
+                    height=200
+                )
+
+            else:
+                st.warning("No readable text found in screenshot.")
+
+            
+
+            
 # ---------------------------------------
 # FOOTER
 # ---------------------------------------
