@@ -1,5 +1,6 @@
 
 import streamlit as st
+import hmac
 from datetime import datetime
 import re
 import ipaddress
@@ -18,6 +19,45 @@ st.set_page_config(
     layout="wide",
     initial_sidebar_state="expanded"
 )
+
+# ---------------------------------------
+# ADMIN LOGIN FUNCTION
+# ---------------------------------------
+
+def admin_login():
+
+    st.subheader("🔐 Admin Login")
+
+    with st.form("admin_login_form"):
+
+        username = st.text_input("Admin Username")
+
+        password = st.text_input(
+            "Admin Password",
+            type="password"
+        )
+
+        login_button = st.form_submit_button("Login")
+
+        if login_button:
+
+            correct_username = st.secrets["admin_username"]
+            correct_password = st.secrets["admin_password"]
+
+            if (
+                hmac.compare_digest(username, correct_username)
+                and hmac.compare_digest(password, correct_password)
+            ):
+
+                st.session_state["admin_logged_in"] = True
+
+                st.success("Admin Login Successful!")
+
+                st.rerun()
+
+            else:
+                st.error("Invalid Username or Password")
+
 
 # ---------------------------------------
 # OBSIDIAN + EMERALD THEME
@@ -441,7 +481,8 @@ with st.sidebar:
         "💡 Scam Awareness Tips",
         "📚 Scam Examples Library",
         "🚨 Emergency Help",
-        "🖼️ Screenshot Scam Analyzer"
+        "🖼️ Screenshot Scam Analyzer",
+        "🔐 Admin Dashboard"
     ],
     key="navigation"
 )
@@ -1044,6 +1085,23 @@ elif page == "🖼️ Screenshot Scam Analyzer":
                 st.warning("No readable text found in screenshot.")
 
             
+elif page == "🔐 Admin Dashboard":
+
+    if not st.session_state.get("admin_logged_in", False):
+
+        admin_login()
+
+    else:
+
+        st.subheader("🔐 Admin Dashboard")
+
+        st.success("Welcome, Admin!")
+
+        if st.button("🚪 Logout"):
+
+            st.session_state["admin_logged_in"] = False
+
+            st.rerun()
 
             
 # ---------------------------------------
