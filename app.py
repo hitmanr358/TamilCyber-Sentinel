@@ -402,7 +402,8 @@ with st.sidebar:
     [
         "🏠 Dashboard",
         "🔍 Analyse Message",
-        "ℹ️ About Project"
+        "ℹ️ About Project",
+"💡 Scam Awareness Tips",
     ],
     key="navigation"
 )
