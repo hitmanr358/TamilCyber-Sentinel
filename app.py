@@ -404,7 +404,8 @@ with st.sidebar:
         "🔍 Analyse Message",
         "ℹ️ About Project",
         "💡 Scam Awareness Tips",
-        "📚 Scam Examples Library"
+        "📚 Scam Examples Library",
+        "🚨 Emergency Help"
     ],
     key="navigation"
 )
@@ -897,6 +898,46 @@ elif page == "📚 Scam Examples Library":
     st.warning(
         "⚠️ These are fictional examples for cybersecurity awareness. "
         "Never share OTP, PIN or banking details."
+    )
+
+elif page == "🚨 Emergency Help":
+
+    st.button(
+        "⬅️ Back to Dashboard",
+        on_click=go_to_dashboard
+    )
+
+    st.subheader("🚨 Cyber Crime Emergency Help")
+
+    st.error("⚠️ Financial Cyber Fraud? Act Immediately!")
+
+    st.markdown("### 📞 National Cyber Crime Helpline")
+
+    st.markdown(
+        "<h2 style='color:#D6B779;'>1930</h2>",
+        unsafe_allow_html=True
+    )
+
+    st.write(
+        "Call 1930 immediately to report financial cyber fraud."
+    )
+
+    st.markdown("### 🌐 Official Complaint Portal")
+
+    st.markdown(
+        "[Open National Cyber Crime Portal](https://cybercrime.gov.in/)"
+    )
+
+    st.markdown("### 🛡️ Immediate Safety Steps")
+
+    st.write("1. Contact your bank immediately.")
+    st.write("2. Block compromised cards or accounts.")
+    st.write("3. Never share OTP, PIN or passwords.")
+    st.write("4. Save transaction IDs and screenshots.")
+    st.write("5. Report the incident through the official portal.")
+
+    st.warning(
+        "Do not delete messages, payment records or other evidence."
     )
 
 
