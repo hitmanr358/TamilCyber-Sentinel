@@ -944,6 +944,50 @@ elif page == "🚨 Emergency Help":
     )
 
 
+elif page == "🖼️ Screenshot Scam Analyzer":
+
+    st.button(
+        "⬅️ Back to Dashboard",
+        on_click=go_to_dashboard
+    )
+
+    st.subheader("🖼️ Screenshot Scam Analyzer")
+
+    st.write(
+        "Upload a suspicious message screenshot "
+        "to extract its text."
+    )
+
+    uploaded_image = st.file_uploader(
+        "📤 Upload Screenshot",
+        type=["png", "jpg", "jpeg"]
+    )
+
+    if uploaded_image is not None:
+
+        image = Image.open(uploaded_image)
+
+        st.image(
+            image,
+            caption="Uploaded Screenshot",
+            use_container_width=True
+        )
+
+        if st.button("🔍 Extract Text"):
+
+            extracted_text = pytesseract.image_to_string(
+                image,
+                lang="eng+tam"
+            )
+
+            st.subheader("📝 Extracted Message")
+
+            st.text_area(
+                "Detected Text",
+                value=extracted_text,
+                height=200
+            )
+
 # ---------------------------------------
 # FOOTER
 # ---------------------------------------
