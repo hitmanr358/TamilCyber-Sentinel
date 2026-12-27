@@ -826,6 +826,32 @@ elif page == "ℹ️ About Project":
     st.write("• Advanced phishing URL detection.")
     st.write("• Persistent scan history.")
 
+elif page == "💡 Scam Awareness Tips":
+
+    st.button(
+        "⬅️ Back to Dashboard",
+        on_click=go_to_dashboard
+    )
+
+    st.subheader("💡 Cyber Scam Awareness Tips")
+
+    st.info("🛡️ Stay Alert. Stay Safe.")
+
+    st.markdown("### 🔐 Banking Safety")
+    st.write("• Never share your OTP or ATM PIN.")
+    st.write("• Do not click unknown banking links.")
+
+    st.markdown("### 📱 UPI Safety")
+    st.write("• Never enter UPI PIN to receive money.")
+    st.write("• Verify receiver details before payment.")
+
+    st.markdown("### 💼 Job Scam Safety")
+    st.write("• Avoid jobs asking for registration fees.")
+    st.write("• Verify company details before applying.")
+
+    st.markdown("### 🎁 Lottery Scam Safety")
+    st.write("• Ignore unexpected lottery prize messages.")
+    st.write("• Never pay fees to claim a fake prize.")
 
 # ---------------------------------------
 # FOOTER
