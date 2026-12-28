@@ -43,4 +43,4 @@ Loan and Home loan Feature:
 
 Live Demo
 
-https://tamilcyber-sentinel-vcbeeupyimzaapn698mwsk.streamlit.app/
+https://cybersentinel-tamil.streamlit.app/
