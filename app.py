@@ -532,7 +532,7 @@ if page == "🏠 Dashboard":
 
     with time_col:
         st.info(
-        "🕒 " + datetime.now().strftime("%d-%m-%Y | %I:%M:%S %p")
+        "🕒 " + datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%d-%m-%Y | %I:%M:%S %p")
     )
 
     st.write(
