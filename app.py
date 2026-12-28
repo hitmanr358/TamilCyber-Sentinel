@@ -1,7 +1,7 @@
 
 import streamlit as st
 import hmac
-from datetime import datetime
+from datetime import datetime, timezone, timedelta
 import re
 import ipaddress
 from urllib.parse import urlparse
@@ -531,9 +531,9 @@ if page == "🏠 Dashboard":
         st.success("🟢 SYSTEM STATUS: ACTIVE")
 
     with time_col:
-        st.info(
-            "🕒 " + datetime.now().strftime("%d-%m-%Y | %I:%M:%S %p")
-        )
+    st.info(
+        "🕒 " + datetime.now().strftime("%d-%m-%Y | %I:%M:%S %p")
+    )
 
     st.write(
         "Welcome to TamilCyber Sentinel. "
