@@ -721,7 +721,7 @@ elif page == "🔍 Analyse Message":
             details = risk_details[level]
 
             st.session_state.history.append({
-                "time": datetime.now().strftime("%H:%M:%S"),
+                "time": datetime.now(timezone(timedelta(hours=5, minutes=30))).strftime("%H:%M:%S"),
                 "risk": level,
                 "score": score
             })
