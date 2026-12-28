@@ -531,7 +531,7 @@ if page == "🏠 Dashboard":
         st.success("🟢 SYSTEM STATUS: ACTIVE")
 
     with time_col:
-    st.info(
+        st.info(
         "🕒 " + datetime.now().strftime("%d-%m-%Y | %I:%M:%S %p")
     )
 
